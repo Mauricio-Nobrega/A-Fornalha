@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Fornalha Pedidos</title>
+    <style>
+        body {
+            background-color: rgb(240, 208, 169);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.9;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffff;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quadrado {
+            width: 260px;
+            height: 520px;
+            background-color: #000000;
+            border-radius: 40px;
+            padding: 25px;
+            margin: 25px;
+            border: 2px solid #ffff;
+            text-align: center;
+        }
+
+        input[type="radio"] {
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        label {
+            vertical-align: middle;
+        }
+
+        .teste {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        button {
+            border-radius: 5px;
+            padding: 10px 20px;
+            color: black;
+            cursor: pointer;
+            border-color: aliceblue;
+            transition: background-color 0.3s ease;
+            /* Adicionando transição suave */
+        }
+
+        /* Definindo estilo quando o mouse passa por cima dos botões */
+        button:hover {
+            background-color: green;
+        }
+
+        .limpar-button:hover {
+            background-color: red;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #23232e;
+            padding: 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            margin-right: 180px;
+            font-size: 1.1em;
+        }
+
+        .nav-list li {
+            margin-left: 32px;
+        }
+
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu div {
+            width: 32px;
+            height: 2px;
+            background: #fff;
+            margin: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-list.active {
+            display: flex;
+        }
+
+        .nav-list li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            color: white;
+            text-decoration: none;
+            margin-left: 200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="logo">A Fornalha🍕</a>
+        <div class="mobile-menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+        <ul class="nav-list">
+            <li><a href="pag.inicial.html"><strong>Página Inicial</strong></a></li>
+            <li><a href="cardapio.html"><strong>Cardápio</strong></a></li>
+            <li><a href="contato.html"><strong>Contato</strong></a></li>
+        </ul>
+    </nav>
+    <br>
+    <br>
+    <br>
+    <div class="container">
+        <div class="quadrado">
+            <form id="pedidoForm">
+                <br>
+                <br>
+                <h1>Faça o Pedido</h1>
+                <br>
+                <label for="pizzaType">Sabores:</label>
+                <select id="pizzaType" name="pizzaType" onchange="disableDefaultOption(this)">
+                    <option value="" disabled selected>Selecione uma das opções</option>
+                    <option value="Marguerita">Marguerita</option>
+                    <option value="Pepperoni">Pepperoni</option>
+                    <option value="Vegetariana">Vegetariana</option>
+                    <option value="Frango com Catupiry">Frango com Catupiry</option>
+                    <option value="Mussarela">Mussarela</option>
+                    <option value="Calabresa">Calabresa</option>
+                </select>
+                <br>
+                <br>
+                <label for="bebidastype">Bebidas:</label>
+                <select id="bebidastype" name="bebidastype" onchange="disableDefaultOption(this)">
+                    <option value="" disabled selected>Selecione uma das opções</option>
+                    <option value="Coca-Cola">Coca-Cola 2L</option>
+                    <option value="Guarana">Guaraná 2L</option>
+                    <option value="Fanta">Fanta Laranja 2L</option>
+                    <option value="Suco de uva">Suco de Uva 2L</option>
+                    <option value="Sprite">Sprite 2L</option>
+                </select>
+                <br>
+                <br>
+                <br>
+                <div class="teste" id="size">
+                    <label for="size">Tamanho <br></label>
+                    <br>
+                    <input type="radio" id="small" name="size" value="Pequena">
+                    <label for="small">Pequena </label>
+                    <input type="radio" id="medium" name="size" value="Média">
+                    <label for="medium">Média </label>
+                    <input type="radio" id="large" name="size" value="Grande">
+                    <label for="large">Grande </label>
+                </div>
+                <br>
+                <br>
+                <label for="quantity">Quantidade:</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="100" value="1">
+                <br>
+                <br>
+                <br>
+                <input type="radio" id="entrega" name="entrega" value="Entrega">
+                <label for="small">Entrega </label>
+                <input type="radio" id="retirar" name="entrega" value="Retirar">
+                <label for="retirar">Retirar </label>
+            </form>
+            <br>
+            <br>
+            <br>
+            <button onclick="enviarPedido()">Enviar Pedido</button>
+            <button class="limpar-button" onclick="limparFormulario()">Limpar</button>
+            <br>
+            <br>
+
+        </div>
+    </div>
+
+    <script>
+        function disableDefaultOption(selectElement) {
+            // Desabilita a opção "Selecione uma das opções" quando outra opção é selecionada
+            selectElement.options[0].disabled = true;
+        }
+
+        function limparFormulario() {
+            // Limpa todas as seleções do formulário
+            document.getElementById("pedidoForm").reset();
+            // Reabilita a opção "Selecione uma das opções"
+            let selects = document.getElementsByTagName("select");
+            for (var i = 0; i < selects.length; i++) {
+                selects[i].options[0].disabled = false;
+            }
+        }
+
+        function enviarPedido() {
+            // Obtém o valor selecionado do elemento de seleção de pizza
+            let pizzaType = document.getElementById("pizzaType").value;
+            let bebidastype = document.getElementById("bebidastype").value;
+            let quantidadePizzas = document.getElementById("quantity").value;
+
+            // Obtém o valor selecionado do tamanho da pizza
+            let tamanhoPizza = "";
+            let sizes = document.getElementsByName("size");
+            for (let i = 0; i < sizes.length; i++) {
+                if (sizes[i].checked) {
+                    tamanhoPizza = sizes[i].value;
+                    break;
+                }
+            }
+
+            let entregaSelecionada = document.querySelector('input[name="entrega"]:checked');
+            let entregaOption = entregaSelecionada ? entregaSelecionada.value : "";
+
+            if (!pizzaType || !bebidastype || !tamanhoPizza || !entregaOption) {
+                alert("Preencha todos os campos do pedido.");
+                return;
+            }
+
+            // Exibe um alerta com os detalhes do pedido
+            alert(`Você selecionou a pizza: ${pizzaType}\nVocê selecionou a bebida: ${bebidastype}\nO Tamanho selecionado: ${tamanhoPizza}\nOpção de entrega: ${entregaOption}\nQuantidade de Pizzas: ${quantidadePizzas}`);
+            // Limpa o formulário após exibir o alerta
+            limparFormulario();
+        }
+    </script>
+    <footer>
+        <p>Copyright &copy; 2024</p>
+    </footer>
+</body>
+
+
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site A Fornalha</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="quadrado">
+            <h1>Login A Fornalha</h1>
+            <br>
+            <p>Usuário</p>
+            <input type="text" id="user" placeholder="Usuário">
+            <p>Senha</p>
+            <input type="password" id="password" name="password" placeholder="Senha">
+            <br>
+            <br>
+            <input type="checkbox" id="campoSenha" onclick="mostrarSenha()">
+            <label for="campoSenha">Mostrar senha</label>
+            <br>
+            <br>
+            <br>
+            <button onclick="verificarLogin()">Entrar</button>
+            <button type="button" onclick="limparLogin()">Limpar</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
